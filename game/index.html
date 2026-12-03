@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Letter Shop — a word game</title>
+<meta name="viewport" content="width=1280">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="app">
+    <!-- Top bar -->
+    <header id="hud">
+      <div class="hud-title">THE LETTER SHOP</div>
+      <div class="hud-stats">
+        <span class="hud-chip" id="hud-day">DAY 1 / 3</span>
+        <span class="hud-chip gold" id="hud-coins">● 0</span>
+        <span class="hud-chip" id="hud-streak">🔥 streak 0</span>
+        <span class="hud-chip hearts" id="hud-hearts">♥ ♥ ♥</span>
+      </div>
+    </header>
+
+    <!-- Play screen -->
+    <main id="screen-play" class="screen">
+      <section id="customer-row">
+        <div id="customer-card">
+          <div id="customer-face">M</div>
+          <div id="customer-name">Mabel</div>
+          <div id="customer-wants">wants a word</div>
+        </div>
+        <div id="order-bubble">
+          <div id="order-label">“I need…”</div>
+          <div id="order-text">a word that means HAPPY</div>
+          <div id="order-hint">Think of something happy…</div>
+          <div id="patience-wrap">
+            <div id="patience-label">patience</div>
+            <div id="patience-bar"><div id="patience-fill"></div></div>
+          </div>
+        </div>
+        <div id="twist-card">
+          <div class="twist-head">THE TWIST</div>
+          <div class="twist-body">Customers never want <b>any</b> word — they want the <b>right</b> word. Any real word that fits the order pays. Serve it fast for more coins.</div>
+        </div>
+      </section>
+
+      <section id="answer-row">
+        <div id="tray-label">YOUR WORD</div>
+        <div id="tray"></div>
+        <div id="answer-buttons">
+          <button id="btn-submit" class="btn primary">SERVE ✓</button>
+          <button id="btn-clear" class="btn">CLEAR</button>
+        </div>
+      </section>
+
+      <div id="message"></div>
+
+      <section id="rack-row">
+        <div id="rack-label">LETTER RACK — click tiles or type</div>
+        <div id="rack"></div>
+      </section>
+
+      <footer id="play-foot">
+        <span>Type letters or click tiles · ⏎ Enter serves · ⌫ Backspace removes a tile</span>
+        <span id="foot-served">served 0 · best word —</span>
+      </footer>
+    </main>
+
+    <!-- Title / how-to screen -->
+    <main id="screen-title" class="screen">
+      <div class="awning"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <h1 class="game-title">THE LETTER<br>SHOP</h1>
+      <p class="game-tag">Customers order words. You spell them.</p>
+      <div class="howto">
+        <div class="howto-col">
+          <h2>HOW TO PLAY</h2>
+          <ol>
+            <li><b>Read the order.</b> Each customer wants a word with a rule — a meaning, a length, a letter.</li>
+            <li><b>Spell it from your rack.</b> Click tiles or type on the keyboard.</li>
+            <li><b>Serve it.</b> Any real word that fits the order pays. Faster = more coins.</li>
+          </ol>
+        </div>
+        <div class="howto-col">
+          <h2>THE TWIST</h2>
+          <p>There is <b>no single right answer</b>. “A word that means HAPPY” can be GLAD, JOY, MERRY… — find <i>your</i> word before patience runs out.</p>
+          <p class="howto-fine">3 customers a day · 3 days · 3 hearts a day · wrong words and slow service cost you</p>
+        </div>
+      </div>
+      <button id="btn-start" class="btn big primary">OPEN THE SHOP ▶</button>
+      <p class="title-foot">A small word game · keyboard + mouse · no install, no network</p>
+    </main>
+
+    <!-- Day end screen -->
+    <main id="screen-dayend" class="screen">
+      <h1 class="end-title">DAY <span id="dayend-num">1</span> DONE!</h1>
+      <div id="dayend-stars">★ ★ ★</div>
+      <div class="end-stats">
+        <div class="end-stat"><div class="end-num" id="dayend-coins">0</div><div class="end-cap">coins today</div></div>
+        <div class="end-stat"><div class="end-num" id="dayend-served">0 / 3</div><div class="end-cap">customers served</div></div>
+        <div class="end-stat"><div class="end-num" id="dayend-best">—</div><div class="end-cap">best word</div></div>
+      </div>
+      <button id="btn-nextday" class="btn big primary">NEXT DAY ▶</button>
+    </main>
+
+    <!-- Game over screen -->
+    <main id="screen-gameover" class="screen">
+      <h1 class="end-title">SHOP CLOSED</h1>
+      <p class="game-tag" id="gameover-line">What a day at the shop!</p>
+      <div class="end-stats">
+        <div class="end-stat"><div class="end-num" id="go-coins">0</div><div class="end-cap">coins earned</div></div>
+        <div class="end-stat"><div class="end-num" id="go-served">0</div><div class="end-cap">words served</div></div>
+        <div class="end-stat"><div class="end-num" id="go-best">—</div><div class="end-cap">best word</div></div>
+      </div>
+      <button id="btn-again" class="btn big primary">PLAY AGAIN ▶</button>
+      <p class="title-foot">The Letter Shop · thanks for playing</p>
+    </main>
+  </div>
+</div>
+<script src="src/words.js"></script>
+<script src="src/orders.js"></script>
+<script src="src/game.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
